@@ -38,7 +38,7 @@ ${note({unit: "°C, annual mean (dots) and 10-year mean (line)", source: "NASA's
 
 <div class="handchecked">
 
-**Checked by hand on 30 Nov 2026; many figures re-checked on 8 Dec. IPCC and Vogel & Hickel figures were not re-opened.** Every number shows its source and "as of" date; these are not refreshed automatically.
+**Checked by hand on 30 Nov 2026; many figures re-checked on 12 Dec. IPCC and Vogel & Hickel figures were not re-opened.** Every number shows its source and "as of" date; these are not refreshed automatically.
 
 **Temperature baseline:** unless stated otherwise, every warming figure in this box is **above 1850–1900**, the IPCC's "pre-industrial" reference. The NASA chart above uses 1880–1900.
 
@@ -56,10 +56,10 @@ They answer different questions, so they differ.
 | **1.37 °C** in 2025, rising 0.27 °C per decade (range 0.2–0.4) | human-caused warming, long-term estimate | Forster et al. 2026, published Jun 2026 [1] |
 | **1.60 °C** in 2024, the warmest year on record | one observed year (ERA5 dataset) | Copernicus, Jan 2026 [2] |
 | **1.47 °C** in 2025, the third warmest | one observed year (ERA5) | Copernicus, Jan 2026 [2] |
-| **1.56–1.61 °C** for 2026, "virtually certain" (more than 99%) above 1.5 °C. About 80% chance of being the second warmest, about 20% of tying or beating 2024 | forecast, using data to October | Copernicus, Nov 2026 [3] |
+| 2026: **more than 70% chance** of being as warm as or warmer than 2024, and "virtually certain" to exceed 1.5 °C | forecast, using data to November | Copernicus, Dec 2026 [3] |
 
 - 2023–2025 was the first three-year period above 1.5 °C. [2]
-- October 2026 was the warmest October on record, at 1.75 °C. [3]
+- November 2026 was the first month on record above 2 °C, at **2.05 °C** (ERA5), and the warmest November on record. One month above 2 °C does not mean the Paris limit has been crossed. [3]
 - **Note:** a single year above 1.5 °C is not the same as crossing the Paris 1.5 °C limit, which refers to a 20-year average.
 - Temperature datasets differ slightly. NASA GISTEMP, shifted by us to its 1880–1900 average (the chart above), gives 2024 at 1.50 °C; Copernicus, against 1850–1900, gives 1.60 °C. About 0.1 °C apart.
 
@@ -167,7 +167,7 @@ Ranges below are the IPCC's "likely" or "very likely" ranges, not hard limits.
 
 1. Forster P.M. et al. (2026), Indicators of Global Climate Change 2025, *ESSD* 18, 3889–3933. doi:10.5194/essd-18-3889-2026
 2. Copernicus C3S, "2025 was the third hottest year on record". https://climate.copernicus.eu/copernicus-2025-was-third-hottest-year-record
-3. Copernicus C3S, October 2026 bulletin. https://climate.copernicus.eu/copernicus-warmest-october-record-2026-virtually-certain-exceed-15degc
+3. Copernicus C3S, November 2026 bulletin, 9 Dec 2026. https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels
 4. NOAA CPC, ENSO Diagnostic Discussion, 10 Dec 2026. https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml
 5. Global Carbon Budget 2026 press release, 10 Nov 2026. https://globalcarbonbudget.org/fossil-co2-emissions-decrease-in-2026/
 6. UNEP, Emissions Gap Report 2026: *The Point of Return*, press release and report page, 21 Oct 2026. https://www.unep.org/en/news-and-stories/press-release/new-unep-report-lays-out-emission-cuts-needed-return-15degc · https://unep.org/en/publications/report/emissions-gap-report-2026
@@ -205,5 +205,5 @@ resize((width) => Plot.plot({width, title: "Relative Oceanic Niño Index (RONI),
 ```
 
 ${note({unit: "°C (relative index)", source: "NOAA Climate Prediction Center, Relative Oceanic Niño Index (RONI), public domain", year: `${lastR.season} ${lastR.year} (latest 2 seasons provisional, shown paler)`,
-  basis: "RONI is NOAA's official ENSO index. It is a different measure from the weekly Niño-3.4 value in the hand-checked box, so the two numbers are not comparable."})}
+  basis: "RONI is NOAA's official ENSO index. It is a different measure from the monthly Niño-3.4 value in the hand-checked box, so the two numbers are not comparable."})}
 </div>
