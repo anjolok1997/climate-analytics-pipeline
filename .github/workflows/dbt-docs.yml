@@ -1,7 +1,6 @@
 # Build the dbt project on DuckDB and publish its docs (lineage, models, tests)
-# to GitHub Pages. Runs on demand only: it shares the "pages" concurrency group with
-# site.yml, and when it also ran on pushes to main it could cancel the site publish,
-# even though its jobs were skipped.
+# to GitHub Pages. Runs on demand only, in its own concurrency group, so it can't
+# cancel a site.yml publish (an earlier version shared the "pages" group and did).
 #
 # Retired once the owner turns on the site workflow (repository variable
 # PUBLISH_SITE = "true"): from then on site.yml publishes the dashboard at / and these
@@ -17,9 +16,12 @@ on:
 permissions:
   contents: read
 
+# Its own group, and never cancelling: sharing the "pages" group with site.yml let a
+# manual run of this file cancel a site publish that was still running. This file
+# skips itself once PUBLISH_SITE is "true", so the two never deploy at the same time.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: dbt-docs-legacy
+  cancel-in-progress: false
 
 jobs:
   build:
