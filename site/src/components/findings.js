@@ -92,7 +92,7 @@ export function findingCards(f, meta, decoupling) {
       headline: `${F4.k} of ${F4.n_countries}`,
       title: "Hardly anyone is cutting at the 1.5 °C pace, on central estimates",
       sentence: `On central estimates, over 2010–${F4.window_end}, only ${F4.k} of ${F4.n_countries} countries' fossil CO₂ (CO₂ released in each country) fell as fast as the average 1.5 °C pathway requires from 2019 to 2030 (about ${r(F4.value_2)} %/yr, our arithmetic from the IPCC's 48% median cut). That is a global average pathway, not a national fair share. Data to ${prelim(F4.window_end)}.`,
-      footer: f.f4_list.map((d) => `${d.country}: ${r(d.trend_pct_yr)} %/yr (95% range ${r(d.trend_ci_low)} to ${r(d.trend_ci_high)}), ${d.decoupling_class_name}`).join("; ")
+      footer: f.f4_list.map((d) => `${d.country}: ${r(d.trend_pct_yr)} %/yr (95% range ${r(d.trend_ci_low)} to ${r(d.trend_ci_high)}${d.trend_ci_high > F4.value_2 ? ", which reaches slower falls than the pace line, so not a clear pass" : ""}), ${d.decoupling_class_name}`).join("; ")
     },
     {
       id: "F5", question: "Power", page: "./power",
