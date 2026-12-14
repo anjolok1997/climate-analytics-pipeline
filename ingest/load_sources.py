@@ -61,7 +61,6 @@ SOURCES = {m.SOURCE: m for m in (owid_energy, owid_co2, worldbank, ember, gistem
 def _land(module, source_file: str | None):
     location = source_file or os.environ.get(module.ENV_FILE)
     if hasattr(module, "land"):
-        # Sources that download several files, or work out their URL first.
         return module.land(location)
     if location:
         return fetch(module.SOURCE, location, module.FILENAME)
