@@ -3,7 +3,7 @@
 {% set missing = [] %}
 {% if execute %}
   {% for node in graph.nodes.values()
-       if node.resource_type == 'model' and node.name in ['mart_warming_context', 'stg_gistemp_annual', 'stg_noaa_roni'] %}
+       if node.resource_type == 'model' and node.name in ['mart_warming_context', 'stg_gistemp_annual', 'stg_noaa_roni', 'stg_noaa_europe_summer'] %}
     {% set documented = node.columns.keys() | list %}
     {% for col_name, col in node.columns.items() %}
       {% if ('anomaly' in col_name or col_name.endswith('_c')) and not col.meta.get('baseline') %}

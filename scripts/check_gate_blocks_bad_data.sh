@@ -38,6 +38,8 @@ python ingest/load_sources.py --source worldbank --source-file tests/fixtures/wo
 python ingest/load_sources.py --source ember --source-file tests/fixtures/ember_sample.csv >/dev/null || exit 1
 python ingest/load_sources.py --source gistemp --source-file tests/fixtures/gistemp_glb.csv >/dev/null || exit 1
 python ingest/load_sources.py --source noaa_roni --source-file tests/fixtures/noaa_roni.txt >/dev/null || exit 1
+python ingest/load_sources.py --source noaa_co2 --source-file tests/fixtures/noaa_co2 >/dev/null || exit 1
+python ingest/load_sources.py --source noaa_europe_summer --source-file tests/fixtures/noaa_europe_summer.csv >/dev/null || exit 1
 python ingest/load_sources.py --source owid_energy --source-file "$workdir/bad.csv" >/dev/null || exit 1
 
 (cd dbt && dbt build --profiles-dir . --target "$target" --target-path "$workdir/target" \

@@ -6,7 +6,7 @@ No credentials, no Docker needed for the core path.
 
 ```bash
 pip install -r requirements.txt
-python ingest/load_sources.py                     # all six sources -> warehouse.duckdb
+python ingest/load_sources.py                     # all eight sources -> warehouse.duckdb
 cd dbt && dbt build --profiles-dir . && cd ..     # 26 models + 136 tests, incl. claim guards
 make site && make site-preview                    # site/dist, then http://localhost:3000 (needs Node >= 20)
 ```

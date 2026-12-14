@@ -1,0 +1,50 @@
+version: 2
+models:
+  - name: stg_noaa_co2_growth
+    description: >
+      NOAA Global Monitoring Laboratory: yearly rise in CO₂ in the air, ppm per year
+      (Jan 1 to Dec 31), for Mauna Loa (co2_gr_mlo.txt) and the global marine surface
+      average (co2_gr_gl.txt; before 1980 NOAA approximates it from Mauna Loa and the
+      South Pole). CO₂ in the air, not emissions. The latest year of each series is
+      provisional. Not used on the site yet.
+    data_tests:
+      - only_latest_year_flagged: {arguments: {flag_column: provisional, partition_by: series}}
+      - no_missing_years: {arguments: {partition_by: series}}
+    columns:
+      - name: growth_key
+        data_tests: [not_null, unique]
+      - name: series
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: ['mauna_loa', 'global']}}
+      - name: year
+        data_tests: [not_null]
+      - name: growth_ppm
+        description: "Rise in CO₂ over the year, ppm."
+        data_tests:
+          - not_null
+          - value_between: {arguments: {min_value: 0, max_value: 5}}
+      - name: uncertainty_ppm
+        description: "NOAA's uncertainty for that year's rise, ppm (Mauna Loa: one value for all years)."
+        data_tests: [not_null, value_greater_than]
+      - name: provisional
+        data_tests: [not_null]
+
+  - name: stg_noaa_co2_annual_mean
+    description: >
+      NOAA Global Monitoring Laboratory: yearly mean CO₂ in the air at Mauna Loa, ppm
+      (co2_annmean_mlo.txt; Scripps data for 1958-1974). Latest year provisional.
+      2022 and 2023 are partly measured at Maunakea after the eruption. Not used on the
+      site yet.
+    data_tests:
+      - only_latest_year_flagged: {arguments: {flag_column: provisional}}
+      - no_missing_years
+    columns:
+      - name: year
+        data_tests: [not_null, unique]
+      - name: co2_ppm
+        data_tests:
+          - not_null
+          - value_between: {arguments: {min_value: 300, max_value: 500}}
+      - name: uncertainty_ppm
+        data_tests: [not_null, value_greater_than]

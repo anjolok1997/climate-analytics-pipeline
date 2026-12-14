@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
     subgraph SRC["Public sources"]
-        S1[OWID energy]; S2[OWID CO₂ / GCB]; S3[World Bank API]; S4[Ember]; S5[NASA GISTEMP]; S6[NOAA RONI]
+        S1[OWID energy]; S2[OWID CO₂ / GCB]; S3[World Bank API]; S4[Ember]; S5[NASA GISTEMP]; S6[NOAA RONI]; S7[NOAA GML CO₂]; S8[NOAA NCEI Europe summer]
     end
     subgraph AF["Airflow 3 (local only): one DAG per source"]
         X[extract_load<br/>retries, sha256,<br/>skip if already passed] --> C[(candidate table)]

@@ -5,10 +5,11 @@ transformation happens in dbt downstream.
     python ingest/load_sources.py                      # all sources -> raw_* tables
     python ingest/load_sources.py --source owid_co2    # one source
 
-Sources: owid_energy, owid_co2, worldbank, ember, gistemp, noaa_roni. Each one can read a
-local file instead of downloading (CI uses the samples in tests/fixtures/): --source-file, or the env vars
-OWID_ENERGY_FILE / OWID_CO2_FILE / WORLDBANK_FILE / EMBER_FILE /
-GISTEMP_FILE / NOAA_RONI_FILE.
+Sources: owid_energy, owid_co2, worldbank, ember, gistemp, noaa_roni, noaa_co2,
+noaa_europe_summer. Each one can read a local file instead of downloading (CI uses the
+samples in tests/fixtures/): --source-file, or the env vars OWID_ENERGY_FILE /
+OWID_CO2_FILE / WORLDBANK_FILE / EMBER_FILE / GISTEMP_FILE / NOAA_RONI_FILE /
+NOAA_CO2_DIR (a folder with the three NOAA files) / NOAA_EUROPE_SUMMER_FILE.
 
 Gated mode (what the Airflow DAGs use), so an unchecked file never replaces data
 that passed the tests:
@@ -32,6 +33,8 @@ import tempfile
 
 import ember
 import gistemp
+import noaa_co2
+import noaa_europe_summer
 import noaa_roni
 import owid_co2
 import worldbank
@@ -51,11 +54,15 @@ from common import (
 )
 
 UNCHANGED_EXIT_CODE = 99
-SOURCES = {m.SOURCE: m for m in (owid_energy, owid_co2, worldbank, ember, gistemp, noaa_roni)}
+SOURCES = {m.SOURCE: m for m in (owid_energy, owid_co2, worldbank, ember, gistemp, noaa_roni,
+                                    noaa_co2, noaa_europe_summer)}
 
 
 def _land(module, source_file: str | None):
     location = source_file or os.environ.get(module.ENV_FILE)
+    if hasattr(module, "land"):
+        # Sources that download several files, or work out their URL first.
+        return module.land(location)
     if location:
         return fetch(module.SOURCE, location, module.FILENAME)
     if module is worldbank:

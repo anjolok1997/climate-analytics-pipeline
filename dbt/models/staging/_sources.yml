@@ -110,3 +110,27 @@ sources:
         columns:
           - name: year
             data_tests: [not_null]
+
+      - name: raw_noaa_co2
+        identifier: "{{ var('raw_noaa_co2_table', 'raw_noaa_co2') }}"
+        description: "NOAA GML CO₂ in the air: Mauna Loa and global yearly rise, Mauna Loa yearly mean, ppm."
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 35, period: day}
+          error_after: {count: 70, period: day}
+        columns:
+          - name: series
+            data_tests: [not_null]
+          - name: year
+            data_tests: [not_null]
+
+      - name: raw_noaa_europe_summer
+        identifier: "{{ var('raw_noaa_europe_summer_table', 'raw_noaa_europe_summer') }}"
+        description: "NOAA NCEI Climate at a Glance: Europe land, June-August, °C vs 1901-2000."
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 35, period: day}
+          error_after: {count: 70, period: day}
+        columns:
+          - name: year
+            data_tests: [not_null]

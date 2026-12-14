@@ -25,6 +25,7 @@ case "${SITE_LOAD:-live}" in
     OWID_ENERGY_FILE=tests/fixtures/owid_energy_sample.csv OWID_CO2_FILE=tests/fixtures/owid_co2_sample.csv \
     WORLDBANK_FILE=tests/fixtures/worldbank_sample.csv EMBER_FILE=tests/fixtures/ember_sample.csv \
     GISTEMP_FILE=tests/fixtures/gistemp_glb.csv NOAA_RONI_FILE=tests/fixtures/noaa_roni.txt \
+    NOAA_CO2_DIR=tests/fixtures/noaa_co2 NOAA_EUROPE_SUMMER_FILE=tests/fixtures/noaa_europe_summer.csv \
       python ingest/load_sources.py
     VARS="{min_countries: 10, min_countries_ranked: 5, claim_guards: false}" ;;
   none) ;;
