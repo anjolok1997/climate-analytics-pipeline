@@ -154,3 +154,9 @@ h2.finding-group { font-size: 1.1rem; margin: 1.6rem 0 0.6rem; }
 .split h4 { margin: 0 0 0.4rem; font-size: 1rem; }
 .split p { max-width: none; font-size: 15px; }
 .split p.foot { font-size: 13px; }
+
+/* Climate context: steps list and link list */
+ul.steps, ul.links { margin: 0.6rem 0; padding-left: 1.2rem; max-width: 44rem; }
+ul.steps li, ul.links li { margin: 0.25rem 0; line-height: 1.5; }
+.answer p { margin: 0.35rem 0; }
+.answer ul.links { margin-bottom: 0; }
