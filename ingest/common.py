@@ -199,6 +199,22 @@ def _download(source, location, source_dir, target, previous, headers, session, 
     return landed
 
 
+def land_text(source: str, filename: str, content: str, url: str, raw_dir: Path | None = None) -> LandedFile:
+    """Land text that a source module downloaded and checked itself (for sources that
+    need several files, or a URL that has to be worked out first). Recorded with the
+    real source URL, so every row can still be traced back to it."""
+    import tempfile
+    from dataclasses import replace
+
+    with tempfile.TemporaryDirectory() as tmp:
+        built = Path(tmp) / filename
+        built.write_text(content)
+        landed = fetch(source, str(built), filename, raw_dir=raw_dir)
+    landed = replace(landed, url=url)
+    _manifest_path(Path(raw_dir or DEFAULT_RAW_DIR) / source).write_text(json.dumps(asdict(landed), indent=2))
+    return landed
+
+
 def require_columns(df_columns, expected, source: str) -> None:
     """Fail loudly, with the missing names, if upstream renamed or dropped columns."""
     missing = [c for c in expected if c not in set(df_columns)]

@@ -47,6 +47,9 @@ SOURCES = {
     "ember": {"schedule": "@weekly", "raw_table": "raw_ember"},
     "gistemp": {"schedule": "@monthly", "raw_table": "raw_gistemp"},
     "noaa_roni": {"schedule": "@monthly", "raw_table": "raw_noaa_roni"},
+    # NOAA GML rebuilds its CO₂ files monthly; NCEI updates Climate at a Glance monthly.
+    "noaa_co2": {"schedule": "@monthly", "raw_table": "raw_noaa_co2"},
+    "noaa_europe_summer": {"schedule": "@monthly", "raw_table": "raw_noaa_europe_summer"},
 }
 
 # Emitted only when a source's staging models AND their tests pass on promoted

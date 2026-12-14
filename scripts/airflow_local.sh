@@ -98,10 +98,13 @@ smoke() {
   export EMBER_FILE="$REPO/tests/fixtures/ember_sample.csv"
   export GISTEMP_FILE="$REPO/tests/fixtures/gistemp_glb.csv"
   export NOAA_RONI_FILE="$REPO/tests/fixtures/noaa_roni.txt"
-  rm -rf "$REPO/data/raw/owid_energy" "$REPO/data/raw/owid_co2" "$REPO/data/raw/worldbank" "$REPO/data/raw/ember" "$REPO/data/raw/gistemp" "$REPO/data/raw/noaa_roni"
+  export NOAA_CO2_DIR="$REPO/tests/fixtures/noaa_co2"
+  export NOAA_EUROPE_SUMMER_FILE="$REPO/tests/fixtures/noaa_europe_summer.csv"
+  rm -rf "$REPO/data/raw/owid_energy" "$REPO/data/raw/owid_co2" "$REPO/data/raw/worldbank" "$REPO/data/raw/ember" "$REPO/data/raw/gistemp" "$REPO/data/raw/noaa_roni" \
+    "$REPO/data/raw/noaa_co2" "$REPO/data/raw/noaa_europe_summer"
 
-  echo "0/6 owid_co2, worldbank, ember, gistemp and noaa_roni on their samples: expect gate pass and promote"
-  for src in owid_co2 worldbank ember gistemp noaa_roni; do
+  echo "0/6 owid_co2, worldbank, ember, gistemp, noaa_roni, noaa_co2 and noaa_europe_summer on their samples: expect gate pass and promote"
+  for src in owid_co2 worldbank ember gistemp noaa_roni noaa_co2 noaa_europe_summer; do
     [ "$(run_dag "$src" "$work/0-$src.log")" = 0 ] || { tail -40 "$work/0-$src.log"; fail "$src run"; }
     grep -q "promoted raw_" "$work/0-$src.log" || fail "$src not promoted"
   done

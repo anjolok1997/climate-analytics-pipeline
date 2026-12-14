@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: stg_noaa_europe_summer
+    description: >
+      NOAA NCEI Climate at a Glance, Europe, land only, June-August average temperature,
+      °C above the 1901-2000 average (NOAA's baseline, not the site's 1880-1900). Average
+      summer temperature, not heatwave days. The latest year is preliminary. Not used on
+      the site yet.
+    data_tests:
+      - only_latest_year_flagged: {arguments: {flag_column: preliminary}}
+      - no_missing_years
+    columns:
+      - name: year
+        data_tests: [not_null, unique]
+      - name: anomaly_vs_1901_2000_c
+        description: "°C above NOAA's 1901-2000 average for Europe's land in June-August."
+        meta: {baseline: "1901-2000"}
+        data_tests:
+          - not_null
+          - value_between: {arguments: {min_value: -5, max_value: 6}}
+      - name: base_period
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: ['1901-2000']}}

@@ -39,3 +39,14 @@ Space Studies; GISTEMP Team, 2026, accessed 2026-12-01; Lenssen et al. 2024.
 `noaa_roni.txt` is NOAA CPC's RONI file
 (https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt, read 2026-12-01),
 complete and unchanged. NOAA Climate Prediction Center; public domain per weather.gov.
+
+`noaa_co2/` holds NOAA GML's `co2_gr_mlo.txt`, `co2_gr_gl.txt` and
+`co2_annmean_mlo.txt` (https://gml.noaa.gov/webdata/ccgg/trends/co2/, files dated
+2026-11-19, read 2026-12-14), complete and unchanged. Mauna Loa CO2: NOAA Global
+Monitoring Laboratory, Boulder, Colorado, USA (gml.noaa.gov), with Scripps Institution
+of Oceanography data for 1958-1974.
+
+`noaa_europe_summer.csv` is NOAA NCEI Climate at a Glance, Europe, land, June-August,
+1950-2026
+(https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/europe/land/3/8/1950-2026/data.csv,
+read 2026-12-14), complete and unchanged. °C above NOAA's 1901-2000 average.
