@@ -10,6 +10,7 @@ const findings = FileAttachment("data/findings.json").json();
 import {onPick} from "./components/ui.js";
 import {glide, worldPower} from "./components/motion.js";
 import {labelDots} from "./components/labels.js";
+import {describe} from "./components/describe.js";
 ```
 
 # How clean is electricity?
@@ -67,7 +68,9 @@ display(resize((width) => { const plot = Plot.plot({
   // Names for the largest grids, or only the highlighted country.
   labelDots(plot, ranked, marked.length ? [highlight] : ranked.filter((d) => d.latest_generation_twh > 300).sort((a, b) => b.latest_generation_twh - a.latest_generation_twh).slice(0, width < 500 ? 5 : 7).map((d) => d.country));
   onPick(plot, ranked, "intensity_trend_pct_yr", "emissions_trend_pct_yr", (d) => { countryInput.value = d.country; countryInput.dispatchEvent(new Event("input", {bubbles: true})); });
-  return plot; }));
+  const point = (d) => `${d.country} (CO₂e per kWh ${d.intensity_trend_pct_yr.toFixed(1)}% a year, total power emissions ${d.emissions_trend_pct_yr.toFixed(1)}% a year)`;
+  const biggest = [...ranked].sort((a, b) => b.latest_generation_twh - a.latest_generation_twh).slice(0, 3);
+  return describe(plot, `Scatter chart, one dot for each of ${ranked.length} countries with grids of at least 5 TWh. Across: change in CO₂e per kWh, % a year. Up: change in total power emissions, % a year. ${ranked.filter((d) => d.cleaner_but_rising).length} are cleaner per kWh but their total emissions rose. The largest grids are ${biggest.map(point).join(", ")}.${marked[0] ? ` Highlighted: ${point(marked[0])}.` : ""} Every country is in the table below.`); }));
 if (marked.length) display(html`<div class="card"><h3>${highlight}</h3>CO₂e per unit ${marked[0].intensity_trend_pct_yr.toFixed(1)}% a year · total power emissions ${marked[0].emissions_trend_pct_yr.toFixed(1)}% a year${marked[0].both_trends_clear ? "" : " · trend not clear"}<br><a href=${`./country?c=${encodeURIComponent(highlight)}`}>All the facts →</a></div>`);
 display(note({unit: "%/yr, average yearly change fitted through all years; dot size = generation (TWh, latest year)", source: "Ember, Yearly Electricity Data (CC BY 4.0)", year: `${end}, or each country's latest year`, basis: "Lifecycle gCO₂e/kWh and MtCO₂e",
   extra: "Shaded corner (orange dots) = cleaner per kWh but more total emissions: generation grew faster than the grid got cleaner (finding F6). Grids at least 95% clean are not marked: their small rise in lifecycle emissions comes from generating more clean power, which Ember counts at a small rate per kWh for building and running the plants, not from fossil power." + (clipped.length ? ` Outside the chart area but counted in the table: ${clipped.map((d) => d.country).join(", ")}.` : "")}));

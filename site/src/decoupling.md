@@ -9,6 +9,7 @@ const all = FileAttachment("data/decoupling.json").json();
 const findings = FileAttachment("data/findings.json").json();
 import {chips, onPick} from "./components/ui.js";
 import {glide} from "./components/motion.js";
+import {describe} from "./components/describe.js";
 import {labelDots} from "./components/labels.js";
 ```
 
@@ -99,7 +100,8 @@ display(resize((width) => {
   glide(plot, "decoupling", visible, width);
   labelDots(plot, visible, marked.length ? [highlight] : largest.map((d) => d.country));
   onPick(plot, visible, "gdp_trend_pct_yr", "co2_trend_pct_yr", (d) => { countryInput.value = d.country; countryInput.dispatchEvent(new Event("input", {bubbles: true})); });
-  return plot;
+  const point = (d) => `${d.country} (economy ${d.gdp_trend_pct_yr.toFixed(1)}%, CO₂ ${d.co2_trend_pct_yr.toFixed(1)}%)`;
+  return describe(plot, `Scatter chart, one dot for each of ${visible.length} countries. Across: economy growth, % a year. Up: CO₂ change, % a year. ${visible.filter((d) => d.class_name === CLASS_NAMES[0]).length} of them have a growing economy and falling CO₂. ${largest.length ? `The largest emitters are ${largest.slice(0, 3).map(point).join(", ")}.` : ""}${marked[0] ? ` Highlighted: ${point(marked[0])}.` : ""} Every country is in the tables below.`);
 }));
 if (moves) {
   const names = (list, flag) => list.map((d) => `${d.country}${flag && fallUnsure(d) ? " (fall not certain)" : ""}`).join(", ");

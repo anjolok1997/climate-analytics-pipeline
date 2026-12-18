@@ -1,5 +1,6 @@
 import * as Plot from "npm:@observablehq/plot";
 import {html} from "npm:htl";
+import {describe, trendText} from "./describe.js";
 import {note, dot, CO2_PROD, CO2_CONS, HERE, USES, USES_HOW, naText, fallUnsure} from "./common.js";
 
 // A row of real buttons that behaves like an input: use with view().
@@ -59,10 +60,11 @@ export function countryView(c, meta, width, decoupling) {
       ${stat(fair?.co2_per_capita_t == null ? "n/a" : `${fair.co2_per_capita_t.toFixed(1)} t`, `CO₂ per person, ${fair?.year ?? ""}`)}
       ${stat(power?.latest_intensity == null ? "n/a" : `${Math.round(power.latest_intensity)} g`, `CO₂e per kWh of electricity, ${power?.latest_generation_year ?? ""}`)}
     </div>
-    ${Plot.plot({width: Math.max(280, width - 40), height: 260, title: "CO₂ over time", x: {label: null, tickFormat: "d"},
+    ${describe(Plot.plot({width: Math.max(280, width - 40), height: 260, title: "CO₂ over time", x: {label: null, tickFormat: "d"},
       y: {label: "Million tonnes of CO₂ a year", grid: true},
       color: {domain: [HERE, USES], range: ["#a63a00", "#4b2e83"], legend: true},
-      marks: [Plot.ruleY([0]), Plot.lineY(lines, {x: "year", y: "value", stroke: "kind", strokeWidth: 2, channels: {Year: (d) => String(d.year), Counted: "kind"}, tip: {format: {x: false, stroke: false, z: false}}})]})}
+      marks: [Plot.ruleY([0]), Plot.lineY(lines, {x: "year", y: "value", stroke: "kind", strokeWidth: 2, channels: {Year: (d) => String(d.year), Counted: "kind"}, tip: {format: {x: false, stroke: false, z: false}}})]}),
+      [HERE, USES].map((kind) => { const own = lines.filter((d) => d.kind === kind); return own.length ? `${kind}: ${trendText(own, "year", "value", (v) => `${Math.round(v).toLocaleString("en-GB")} million tonnes`)}` : ""; }).filter(Boolean).join(" "))}
     ${splitView(c, meta, width)}
     ${note({unit: "Mt CO₂ per year; per person in tonnes; electricity in lifecycle gCO₂e/kWh", source: "Global Carbon Project via Our World in Data; World Bank (GDP); Ember (electricity)",
       year: `${HERE}: ${meta.co2_year} (preliminary) · ${USES}: ${meta.consumption_year}`, basis: `${CO2_PROD}. ${CO2_CONS}`})}
@@ -96,12 +98,13 @@ function splitView(c, meta, width) {
   return html`<div class="split">
     <h4>What goes with the change in CO₂ since ${sp.y0}</h4>
     <p>${HERE}, ${c.country}: ${Math.round(sp.c0).toLocaleString("en-GB")} Mt in ${sp.y0}, ${Math.round(sp.c1).toLocaleString("en-GB")} Mt in ${sp.y1}${prelim}. Splitting that change of <b>${mt(sp.change)}</b> by arithmetic: <b>${mt(sp.people)}</b> goes with ${sp.people >= 0 ? "more" : "fewer"} people and <b>${mt(sp.perPerson)}</b> goes with ${sp.perPerson >= 0 ? "more" : "less"} CO₂ per person.</p>
-    ${Plot.plot({width: Math.max(280, width - 40), height: 170, marginLeft: 140, marginRight: 80, style: {fontSize: "12px"},
+    ${describe(Plot.plot({width: Math.max(280, width - 40), height: 170, marginLeft: 140, marginRight: 80, style: {fontSize: "12px"},
       title: `Split of the change in CO₂ released here, ${sp.y0}–${sp.y1}`,
       x: {label: "Million tonnes of CO₂ →", grid: true}, y: {label: null, domain: bars.map((d) => d.label)},
       marks: [Plot.barX(bars, {y: "label", x: "value", fill: "color"}), Plot.ruleX([0]),
         Plot.text(bars.filter((d) => d.value >= 0), {y: "label", x: "value", text: (d) => mt(d.value), textAnchor: "start", dx: 5}),
-        Plot.text(bars.filter((d) => d.value < 0), {y: "label", x: 0, text: (d) => mt(d.value), textAnchor: "start", dx: 6})]})}
+        Plot.text(bars.filter((d) => d.value < 0), {y: "label", x: 0, text: (d) => mt(d.value), textAnchor: "start", dx: 6})]}),
+      `Three bars, in million tonnes of CO₂: ${bars.map((d) => `${d.label} ${mt(d.value)}`).join("; ")}.`)}
     <p class="foot">This is a split of the change, not a cause. Total CO₂ is people times CO₂ per person, so any change in the total can be written as these two parts. It does not say whether policy, trade, a recession or anything else made either one change. Source: Global Carbon Project via Our World in Data (CO₂, population). Basis: ${CO2_PROD}.</p>
   </div>`;
 }
