@@ -32,7 +32,7 @@ export default {
     <a href="https://data.worldbank.org">World Bank WDI</a> (CC BY 4.0, World Bank dataset terms),
     <a href="https://ember-energy.org/data/">Ember</a> (CC BY 4.0), NASA GISS/GISTEMP,
     NOAA Climate Prediction Center (RONI, public domain) ·
-    <a href="https://github.com/anjolok1997/energy-analytics-pipeline">code</a> (Apache-2.0)`,
+    <a href="https://github.com/anjolok1997/climate-analytics-pipeline">code</a> (Apache-2.0)`,
   sidebar: true,
   toc: false,
   pager: false,
