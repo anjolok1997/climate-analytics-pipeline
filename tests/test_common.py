@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -69,6 +70,18 @@ def test_fetch_failure_keeps_previous_file(tmp_path):
     with pytest.raises(RuntimeError):
         common.fetch("demo", URL, "data.csv", raw_dir=tmp_path, session=broken)
     assert (tmp_path / "demo" / "data.csv").read_bytes() == b"good\n"
+
+
+@pytest.mark.parametrize("second", [FakeResponse(304), FakeResponse(503)])
+def test_reused_copy_is_found_after_the_checkout_moves(tmp_path, second):
+    old, new = tmp_path / "old-name", tmp_path / "new-name"
+    common.fetch("demo", URL, "data.csv", raw_dir=old,
+                 session=FakeSession([FakeResponse(200, b"good\n", {"ETag": '"v1"'})]))
+    old.rename(new)
+    landed = common.fetch("demo", URL, "data.csv", raw_dir=new, session=FakeSession([second]),
+                          allow_stale=True)
+    assert Path(landed.path) == new / "demo" / "data.csv"
+    assert Path(landed.path).read_bytes() == b"good\n"
 
 
 def test_fetch_failure_uses_last_good_copy_when_stale_allowed(tmp_path):

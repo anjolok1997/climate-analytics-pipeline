@@ -71,7 +71,8 @@ def stale_fallback(source: str, location: str | None, filename: str, reason: str
         return None
     print(f"[ingest] {source}: SOURCE UNAVAILABLE ({reason}); using the last good copy "
           f"from {previous.get('fetched_at')} and marking it stale")
-    return LandedFile(**{**previous, "from_cache": True, "stale": True, "stale_reason": reason})
+    return LandedFile(**{**previous, "path": str(target), "from_cache": True,
+                         "stale": True, "stale_reason": reason})
 
 
 def get_engine(url: str | None = None):
@@ -171,7 +172,7 @@ def _download(source, location, source_dir, target, previous, headers, session, 
 
     if resp.status_code == 304:
         print(f"[ingest] {source}: unchanged upstream (ETag match), reusing {target.name}")
-        landed = LandedFile(**{**previous, "fetched_at": now, "from_cache": True,
+        landed = LandedFile(**{**previous, "path": str(target), "fetched_at": now, "from_cache": True,
                                 "stale": False, "stale_reason": None})
         _manifest_path(source_dir).write_text(json.dumps(asdict(landed), indent=2))
         return landed
