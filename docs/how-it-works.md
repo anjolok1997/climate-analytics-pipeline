@@ -48,8 +48,11 @@ flowchart LR
   (`data_quality`, `source_unavailable`, `source_changed_format`, `stale_data`,
   `finding_broken`, `our_setup`, `skipped_unchanged`, `unknown`) with a next step.
 - **Honest freshness.** The Data health page shows, per source, its latest data year and
-  the date of the source file, and whether this build passed its data tests. Run history
-  and failure details stay in the build log and the warehouse, not on the public site. A weekly run of a yearly dataset doesn't make the data newer.
+  the date of the source file, and whether this build passed its data tests. When the site
+  is built from a warehouse with a recorded Airflow run, it also lists that run's steps with
+  their result and a plain cause label (`ops_run_triage.cause_label`); otherwise it says
+  run history is recorded only on local Airflow runs. Logs, error text and run ids stay in
+  the build log and the warehouse, not on the public site. A weekly run of a yearly dataset doesn't make the data newer.
 
 ## CI jobs
 
