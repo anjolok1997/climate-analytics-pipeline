@@ -33,7 +33,7 @@ from urllib3.util.retry import Retry
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RAW_DIR = REPO_ROOT / "data" / "raw"
-USER_AGENT = "energy-analytics-pipeline (+https://github.com/anjolok1997/energy-analytics-pipeline)"
+USER_AGENT = "climate-analytics-pipeline (+https://github.com/anjolok1997/climate-analytics-pipeline)"
 
 
 class SchemaDriftError(RuntimeError):
