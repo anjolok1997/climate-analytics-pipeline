@@ -155,6 +155,12 @@ h2.finding-group { font-size: 1.1rem; margin: 1.6rem 0 0.6rem; }
 .split p { max-width: none; font-size: 15px; }
 .split p.foot { font-size: 13px; }
 
+/* Climate context: steps list and link list */
+ul.steps, ul.links { margin: 0.6rem 0; padding-left: 1.2rem; max-width: 44rem; }
+ul.steps li, ul.links li { margin: 0.25rem 0; line-height: 1.5; }
+.answer p { margin: 0.35rem 0; }
+.answer ul.links { margin-bottom: 0; }
+
 /* ---------- accessibility ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 a.skip-link { position: absolute; z-index: 1000; left: 0.5rem; top: -4rem; padding: 0.6rem 1rem; border-radius: 6px; background: var(--dw-brand); color: #fff; font-weight: 600; text-decoration: none; }
