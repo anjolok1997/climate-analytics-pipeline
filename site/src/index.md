@@ -43,6 +43,7 @@ ${staleBanner(meta)}
 
 ```js
 import {timeline} from "./components/animate.js";
+import {describe, trendText, rankText} from "./components/describe.js";
 display(timeline(warming, meta, invalidation));
 ```
 
@@ -72,11 +73,12 @@ const topic = view(chips(Object.keys(stories), {label: "Choose a question", form
 const story = stories[topic];
 const src = {gcp: "Global Carbon Project via Our World in Data", ember: "Ember, Yearly Electricity Data (CC BY 4.0)"};
 const signed = (v) => `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%`;
-const pairs = (width, rows, {title, domain, y = "label"}) => Plot.plot({width, title, height: 50 + rows.length * 44, marginLeft: 125, marginRight: 50,
+const pairs = (width, rows, {title, domain, y = "label"}) => describe(Plot.plot({width, title, height: 50 + rows.length * 44, marginLeft: 125, marginRight: 50,
   x: {domain, label: "% →", grid: true}, y: {label: null, domain: rows.map((d) => d[y])},
   marks: [Plot.barX(rows, {y, x: "value", fill: "color"}), Plot.ruleX([0]),
     Plot.text(rows.filter((d) => d.value >= 0), {y, x: "value", text: (d) => `${Math.round(d.value * 10) / 10}%`, textAnchor: "start", dx: 5}),
-    Plot.text(rows.filter((d) => d.value < 0), {y, x: "value", text: (d) => `${Math.round(d.value * 10) / 10}%`, textAnchor: "end", dx: -5})]});
+    Plot.text(rows.filter((d) => d.value < 0), {y, x: "value", text: (d) => `${Math.round(d.value * 10) / 10}%`, textAnchor: "end", dx: -5})]}),
+  `${rows.length} bars, in %: ${rows.map((d) => `${d[y].replace(/\s+/g, " ")} ${Math.round(d.value * 10) / 10}%`).join("; ")}.`);
 const whyImports = () => html`<div class="why-box">
   <h3>Why count imports?</h3>
   <div class="why-cols">
@@ -91,18 +93,20 @@ const chart = (width) => {
     const bars = [{k: "Per unit", v: F5.value_2}, {k: "In total", v: F5.value_3}];
     return html`<div>
     <p>This chart is the world as a whole from ${F5.window_start}. The count above is country by country from ${F6.window_start}.</p>
-    ${Plot.plot({width, title: `Greenhouse gases (CO₂e) from the world's electricity: average change a year, ${F5.window_start}–${F5.window_end}`, height: 150, style: {fontSize: "13px"}, marginLeft: 75, marginRight: 20,
+    ${describe(Plot.plot({width, title: `Greenhouse gases (CO₂e) from the world's electricity: average change a year, ${F5.window_start}–${F5.window_end}`, height: 150, style: {fontSize: "13px"}, marginLeft: 75, marginRight: 20,
       x: {domain: narrow ? [-2 * lim, 2 * lim] : [-lim, lim], label: "% a year →", grid: true, ticks: 5}, y: {label: null, domain: bars.map((d) => d.k), padding: 0.2},
       marks: [Plot.barX(bars, {y: "k", x: "v", fill: (d) => (d.v < 0 ? COLORS.clean : COLORS.emissions)}),
         Plot.text(bars.filter((d) => d.v < 0), {y: "k", x: "v", text: (d) => signed(d.v), textAnchor: "end", dx: -6, fontWeight: 700}),
-        Plot.text(bars.filter((d) => d.v >= 0), {y: "k", x: "v", text: (d) => signed(d.v), textAnchor: "start", dx: 6, fontWeight: 700}), Plot.ruleX([0])]})}
+        Plot.text(bars.filter((d) => d.v >= 0), {y: "k", x: "v", text: (d) => signed(d.v), textAnchor: "start", dx: 6, fontWeight: 700}), Plot.ruleX([0])]}),
+      `Two bars, average change a year in %: ${bars.map((d) => `${d.k} ${signed(d.v)}`).join("; ")}.`)}
     ${note({unit: "average yearly change, %/yr", source: src.ember, year: F5.window_end, basis: "lifecycle gCO₂e/kWh and MtCO₂e, Ember's world total"})}</div>`; }
   if (topic === "pace") { const top = findings.f3_pct.slice(0, 8); return html`<div>
     <p class="caution">A sharp fall can be caused by war or an economic crisis rather than government policy. This chart does not show the cause.</p>
-    ${Plot.plot({width, title: "The fastest cutters, % a year since 2010", height: 40 + top.length * 28, marginLeft: 100,
+    ${describe(Plot.plot({width, title: "The fastest cutters, % a year since 2010", height: 40 + top.length * 28, marginLeft: 100,
       x: {domain: [Math.min(-8, d3.min(top, (d) => d.trend_pct_yr) - 0.5), 0], label: "% a year", grid: true}, y: {label: null, domain: top.map((d) => d.country)},
-      marks: [Plot.barX(top, {y: "country", x: "trend_pct_yr", fill: (d) => (d.trend_pct_yr <= F4.value_2 ? COLORS.clean : COLORS.neutral), channels: {Country: "country"}, tip: {format: {y: false}}, href: (d) => `./country?c=${encodeURIComponent(d.country)}`}),
-        Plot.ruleX([F4.value_2], {stroke: COLORS.emissions, strokeDasharray: "4,3", strokeWidth: 2}), Plot.ruleX([0])]})}
+      marks: [Plot.barX(top, {y: "country", x: "trend_pct_yr", fill: (d) => (d.trend_pct_yr <= F4.value_2 ? COLORS.clean : COLORS.neutral), channels: {Country: "country"}, tip: {format: {y: false}}, href: (d) => `./country?c=${encodeURIComponent(d.country)}`, ariaLabel: (d) => `${d.country}: fall of ${Math.abs(d.trend_pct_yr).toFixed(1)}% a year, open its page`}),
+        Plot.ruleX([F4.value_2], {stroke: COLORS.emissions, strokeDasharray: "4,3", strokeWidth: 2}), Plot.ruleX([0])]}),
+      `${rankText(top.map((d) => ({country: d.country, fall: -d.trend_pct_yr})), "country", "fall", (v) => `down ${v.toFixed(1)}% a year`)} The dashed line marks a fall of ${Math.abs(F4.value_2).toFixed(1)}% a year, the world-average 1.5 °C pace (our arithmetic).`, {links: true})}
     ${note({unit: `average yearly change, %/yr; dashed line = ${F4.value_2.toFixed(1)} %/yr pace (our arithmetic from the IPCC's 48% median cut)`, source: src.gcp, year: `${F4.window_end} (preliminary)`, basis: CO2_PROD, extra: "Only countries with a statistically clear fall are shown. Click a bar to open the country."})}</div>`; }
   if (topic === "fair") { const rows = [
       {label: "Share of people", value: F7.value_1, color: COLORS.neutral}, {label: "Share of CO₂", value: F7.value_2, color: COLORS.emissions}];
@@ -113,11 +117,13 @@ const chart = (width) => {
   if (topic === "warm") { const temp = warming.temperature.filter((d) => d.year >= 1950);
     const hot = new Set(d3.sort(warming.temperature, (d) => -d.anomaly_vs_1880_1900_c).slice(0, F8.n_countries).map((d) => d.year));
     const co2 = warming.co2_world.filter((d) => d.year >= 1950);
-    return html`<div>${Plot.plot({width, title: `Temperature: the ${F8.n_countries} warmest years are highlighted`, height: 260, x: {label: null, tickFormat: "d"}, y: {label: "°C above the 1880–1900 average", grid: true},
-      marks: [Plot.ruleY([0]), Plot.rectY(temp, {x1: (d) => d.year - 0.45, x2: (d) => d.year + 0.45, y: "anomaly_vs_1880_1900_c", channels: {Year: (d) => String(d.year)}, fill: (d) => (hot.has(d.year) ? COLORS.emissions : COLORS.gap), tip: {format: {x: false, fill: false}}})]})}
+    return html`<div>${describe(Plot.plot({width, title: `Temperature: the ${F8.n_countries} warmest years are highlighted`, height: 260, x: {label: null, tickFormat: "d"}, y: {label: "°C above the 1880–1900 average", grid: true},
+      marks: [Plot.ruleY([0]), Plot.rectY(temp, {x1: (d) => d.year - 0.45, x2: (d) => d.year + 0.45, y: "anomaly_vs_1880_1900_c", channels: {Year: (d) => String(d.year)}, fill: (d) => (hot.has(d.year) ? COLORS.emissions : COLORS.gap), tip: {format: {x: false, fill: false}}})]}),
+      `°C above the 1880–1900 average, one bar for each year from ${temp[0].year} to ${temp.at(-1).year}. ${trendText(temp, "year", "anomaly_vs_1880_1900_c", (v) => `${v.toFixed(2)} °C`)} The ${F8.n_countries} warmest years are highlighted: ${[...hot].sort().join(", ")}.`)}
     ${note({unit: "°C, annual mean", source: "NASA GISS/GISTEMP v4", year: meta.temperature_year, basis: "Shifted by us from NASA's 1951–1980 base to the 1880–1900 average (the IPCC uses 1850–1900)"})}
-    ${Plot.plot({width, title: "World fossil CO₂, excl. international aviation and shipping", height: 220, x: {label: null, tickFormat: "d"}, y: {label: "Billion tonnes (Gt) a year", grid: true},
-      marks: [Plot.areaY(co2, {x: "year", y: "co2_gt", fill: COLORS.emissions, fillOpacity: 0.25}), Plot.lineY(co2, {x: "year", y: "co2_gt", stroke: COLORS.emissions, channels: {Year: (d) => String(d.year)}, tip: {format: {x: false}}}), Plot.ruleY([0])]})}
+    ${describe(Plot.plot({width, title: "World fossil CO₂, excl. international aviation and shipping", height: 220, x: {label: null, tickFormat: "d"}, y: {label: "Billion tonnes (Gt) a year", grid: true},
+      marks: [Plot.areaY(co2, {x: "year", y: "co2_gt", fill: COLORS.emissions, fillOpacity: 0.25}), Plot.lineY(co2, {x: "year", y: "co2_gt", stroke: COLORS.emissions, channels: {Year: (d) => String(d.year)}, tip: {format: {x: false}}}), Plot.ruleY([0])]}),
+      `Billion tonnes of fossil CO₂ a year, one line from ${co2[0].year} to ${co2.at(-1).year} (${meta.co2_year} is preliminary). ${trendText(co2, "year", "co2_gt", (v) => `${v.toFixed(1)} billion tonnes`)}`)}
     ${note({unit: `Gt CO₂ per year (${CO2_WORLD_SUM.toLowerCase()})`, source: src.gcp, year: `${meta.co2_year} (preliminary)`, basis: CO2_PROD, extra: `${PRELIM} Our World in Data's "World" total is higher because it also includes international aviation and shipping.`})}</div>`; }
   const rows = [
     {label: "CO₂ released\nhere", value: F1.value_1, color: COLORS.neutral},

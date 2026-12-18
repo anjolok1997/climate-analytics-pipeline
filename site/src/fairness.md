@@ -8,6 +8,7 @@ const meta = FileAttachment("data/meta.json").json();
 const all = FileAttachment("data/fairness.json").json();
 import {chips} from "./components/ui.js";
 import {growBars} from "./components/motion.js";
+import {describe, rankText} from "./components/describe.js";
 ```
 
 # Who emits more than their share?
@@ -44,18 +45,20 @@ const link = (d) => `./country?c=${encodeURIComponent(d.country)}`;
 display(html`<div class="card">${resize((width) => {
   const narrow = measure === "share" && width < 500;
   const data = measure === "share" ? rows.slice(0, narrow ? 10 : 25) : perPerson;
-  const chart = growBars(Plot.plot({
+  const chart = growBars(describe(Plot.plot({
   width, title: measure === "share" ? `The ${data.length} largest emitters, ${yearLabel}` : `The 25 countries with the most CO₂ per person, ${yearLabel}`,
   subtitle: measure === "share" ? "A CO₂ bar longer than the population bar means more than its share." : `Dashed line: average of the countries with data, ${average.toFixed(1)} tonnes. A country past the line has more than its share.`,
   height: 40 + data.length * 24, marginLeft: Math.min(140, width * 0.35),
   x: {label: measure === "share" ? "% of the total of countries with data →" : "Tonnes of CO₂ per person →", grid: true}, y: {domain: data.map((d) => d.country), label: null},
   color: measure === "share" ? {domain: ["CO₂", "Population"], range: [COLORS.emissions, COLORS.neutral], legend: true} : undefined,
   marks: measure === "share" ? [
-    Plot.barX(data, {y: "country", x: "co2_share_pct", fill: () => "CO₂", insetBottom: 11, channels: {Country: "country", "Share of": () => "CO₂"}, tip: {format: {y: false, fill: false}}, href: link}),
-    Plot.barX(data, {y: "country", x: "population_share_pct", fill: () => "Population", insetTop: 11, channels: {Country: "country", "Share of": () => "Population"}, tip: {format: {y: false, fill: false}}, href: link}),
+    Plot.barX(data, {y: "country", x: "co2_share_pct", fill: () => "CO₂", insetBottom: 11, channels: {Country: "country", "Share of": () => "CO₂"}, tip: {format: {y: false, fill: false}}, href: link, ariaLabel: (d) => `${d.country}: ${d.co2_share_pct.toFixed(1)}% of CO₂, open its page`}),
+    Plot.barX(data, {y: "country", x: "population_share_pct", fill: () => "Population", insetTop: 11, channels: {Country: "country", "Share of": () => "Population"}, tip: {format: {y: false, fill: false}}, href: link, ariaLabel: (d) => `${d.country}: ${d.population_share_pct.toFixed(1)}% of people, open its page`}),
     Plot.ruleX([0])
-  ] : [Plot.barX(data, {y: "country", x: "co2_per_capita_t", fill: COLORS.emissions, channels: {Country: "country"}, tip: {format: {y: false}}, href: link}), Plot.ruleX([average], {strokeDasharray: "4,3", strokeWidth: 2}), Plot.ruleX([0])]
-}), "fairness", `${measure} ${basis}`);
+  ] : [Plot.barX(data, {y: "country", x: "co2_per_capita_t", fill: COLORS.emissions, channels: {Country: "country"}, tip: {format: {y: false}}, href: link, ariaLabel: (d) => `${d.country}: ${d.co2_per_capita_t.toFixed(1)} tonnes of CO₂ per person, open its page`}), Plot.ruleX([average], {strokeDasharray: "4,3", strokeWidth: 2}), Plot.ruleX([0])]
+}), measure === "share"
+    ? `${data.length} countries, each with a CO₂ bar and a population bar, in % of the total of countries with data. ${data.slice(0, 3).map((d) => `${d.country}: ${d.co2_share_pct.toFixed(1)}% of CO₂, ${d.population_share_pct.toFixed(1)}% of people`).join("; ")}.`
+    : `${rankText(data, "country", "co2_per_capita_t", (v) => `${v.toFixed(1)} tonnes per person`)} The dashed line is the average of the countries with data, ${average.toFixed(1)} tonnes.`, {links: true}), "fairness", `${measure} ${basis}`);
   return narrow ? html`<div>${chart}<p class="foot">Small screen: only the 10 largest emitters are drawn. All ${rows.length} countries are in the table below (“All countries”).</p></div>` : chart;
 })}
 ${note({unit: measure === "share" ? "% of the summed CO₂ / population of the countries with data" : "tonnes of CO₂ per person", source: "Global Carbon Project and population via Our World in Data", year: yearLabel,

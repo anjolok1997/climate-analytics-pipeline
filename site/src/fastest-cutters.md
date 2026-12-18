@@ -8,6 +8,7 @@ const meta = FileAttachment("data/meta.json").json();
 const all = FileAttachment("data/cutters.json").json();
 import {chips} from "./components/ui.js";
 import {growBars} from "./components/motion.js";
+import {describe, rankText} from "./components/describe.js";
 ```
 
 # Who is cutting CO₂ fastest?
@@ -47,18 +48,18 @@ const shown = classColor.domain.filter((n) => data.some((d) => d.decoupling_clas
 // Falls are drawn as positive "size of the cut", so each bar starts at 0 beside its country name.
 const cuts = data.map((d) => ({...d, cut: -d[key], low: ci ? -d[ci[1]] : null, high: ci ? -d[ci[0]] : null}));
 const noGdp = (n) => (n === "n/a" ? "Not enough GDP data" : plainGroup(n));
-if (cuts.length) display(html`<div class="card">${resize((width) => growBars(Plot.plot({
+if (cuts.length) display(html`<div class="card">${resize((width) => growBars(describe(Plot.plot({
   width, height: 60 + cuts.length * 26, marginLeft: Math.min(150, width * 0.4), marginTop: 30,
   x: {label: measure === "tonnes" ? "Cut, million tonnes CO₂ →" : "Average fall, % a year →", grid: true, ticks: width < 500 ? 4 : 8},
   y: {domain: cuts.map((d) => d.country), label: null}, color: {domain: shown, range: shown.map((n) => classColor.range[classColor.domain.indexOf(n)]), legend: true, tickFormat: noGdp},
   marks: [
-    Plot.barX(cuts, {y: "country", x: "cut", fill: "decoupling_class_name", channels: {Country: "country", Group: (d) => noGdp(d.decoupling_class_name)}, tip: {format: {y: false, fill: false}}, href: (d) => `./country?c=${encodeURIComponent(d.country)}`}),
+    Plot.barX(cuts, {y: "country", x: "cut", fill: "decoupling_class_name", channels: {Country: "country", Group: (d) => noGdp(d.decoupling_class_name)}, tip: {format: {y: false, fill: false}}, href: (d) => `./country?c=${encodeURIComponent(d.country)}`, ariaLabel: (d) => `${d.country}: cut of ${measure === "tonnes" ? `${Math.round(d.cut).toLocaleString("en-GB")} million tonnes` : `${d.cut.toFixed(1)}% a year`}, open its page`}),
     ci ? Plot.ruleY(cuts, {y: "country", x1: "low", x2: "high", stroke: "#333"}) : null,
     measure === "total" ? Plot.ruleX([-pace], {stroke: COLORS.emissions, strokeDasharray: "4,3", strokeWidth: 2}) : null,
     measure === "total" ? Plot.text([-pace], {x: (d) => d, frameAnchor: "top", dy: -16, textAnchor: width < 500 ? "end" : "middle", text: () => "1.5 °C pace, world average", fontWeight: 700, fill: "currentColor"}) : null,
     Plot.ruleX([0])
   ]
-}), "cutters", `${measure} ${start} ${peer}`))}
+}), `${rankText(cuts, "country", "cut", (v) => (measure === "tonnes" ? `${Math.round(v).toLocaleString("en-GB")} million tonnes` : `${v.toFixed(1)}% a year`), 3)} ${measure === "total" ? `The dashed line marks a fall of ${Math.abs(pace)}% a year, the world-average 1.5 °C pace (our arithmetic).` : ""}`, {links: true}), "cutters", `${measure} ${start} ${peer}`))}
 ${note(measure === "tonnes"
   ? {unit: "Mt CO₂: 3-year average at the end minus 3-year average at the start", source: "Global Carbon Project via Our World in Data", year: `${end} (preliminary)`, basis: CO2_PROD, extra: "Top 15 by tonnes, among countries whose fall in total CO₂ is statistically clear. Colour = group."}
   : {unit: `%/yr, average yearly fall; thin line = 95% range${measure === "total" ? "; dashed line = 5.8 %/yr fall" : ""}`, source: "Global Carbon Project via Our World in Data", year: `${end} (preliminary)`, basis: CO2_PROD,

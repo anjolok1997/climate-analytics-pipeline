@@ -1,6 +1,7 @@
 import * as Plot from "npm:@observablehq/plot";
 import {html} from "npm:htl";
 import {note, COLORS} from "./common.js";
+import {describe, trendText} from "./describe.js";
 
 // Movement is only used to show change: over time, or between two choices.
 // Nothing moves if the reader's device asks for less motion.
@@ -55,10 +56,11 @@ export function worldPower(rows, invalidation) {
   let i = rows.length - 1, timer = null;
   function draw(p) {
     if (!p.width) return;
-    p.chart.replaceChildren(Plot.plot({width: p.width, height: 220, ariaLabel: `${p.title}, world, ${first} to ${rows[i].year}`,
+    const shown = rows.slice(0, i + 1), label = `${p.title}, world, ${first} to ${rows[i].year}`;
+    p.chart.replaceChildren(describe(Plot.plot({width: p.width, height: 220,
       x: {domain: [first, last], label: null, tickFormat: "d", ticks: 5}, y: {domain: [0, Math.max(...rows.map(p.value)) * 1.08], label: p.y, grid: true},
       marks: [Plot.ruleY([0]), Plot.lineY(rows.slice(0, i + 1), {x: "year", y: p.value, stroke: p.color, strokeWidth: 2.5}),
-        Plot.dot([rows[i]], {x: "year", y: p.value, fill: p.color, r: 5})]}));
+        Plot.dot([rows[i]], {x: "year", y: p.value, fill: p.color, r: 5})]}), `${p.y}, one line from ${first} to ${rows[i].year}. ${trendText(shown.map((d) => ({year: d.year, v: p.value(d)})), "year", "v", p.say)}`, {label}));
   }
   function show() {
     slider.value = i;

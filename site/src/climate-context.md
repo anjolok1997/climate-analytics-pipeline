@@ -4,6 +4,7 @@ title: Climate context
 
 ```js
 import {note, COLORS} from "./components/common.js";
+import {describe, trendText} from "./components/describe.js";
 const meta = FileAttachment("data/meta.json").json();
 const warming = FileAttachment("data/warming.json").json();
 const findings = FileAttachment("data/findings.json").json();
@@ -31,10 +32,11 @@ const nasaRank = ["", "", "2nd", "3rd"][F8.value_3] ?? `${F8.value_3}th`;
 </div>
 
 ```js
-Plot.plot({title: "Global mean surface temperature, 1880 to " + last.year, height: 300, x: {tickFormat: "d", label: null},
+describe(Plot.plot({title: "Global mean surface temperature, 1880 to " + last.year, height: 300, x: {tickFormat: "d", label: null},
   y: {label: "°C above the 1880–1900 average", grid: true},
   marks: [Plot.ruleY([0]), Plot.dot(temp, {x: "year", y: "anomaly_vs_1880_1900_c", r: 2, fill: COLORS.temperature, fillOpacity: 0.5, channels: {Year: (d) => String(d.year)}, tip: {format: {x: false}}}),
-          Plot.lineY(temp, {x: "year", y: "anomaly_10yr_mean_vs_1880_1900_c", stroke: COLORS.temperature, strokeWidth: 2})]})
+          Plot.lineY(temp, {x: "year", y: "anomaly_10yr_mean_vs_1880_1900_c", stroke: COLORS.temperature, strokeWidth: 2})]}),
+  `°C above the 1880–1900 average, one dot for each year and a line for the 10-year mean. Yearly values: ${trendText(temp, "year", "anomaly_vs_1880_1900_c", (v) => `${v.toFixed(2)} °C`)} The 10-year mean was ${last.anomaly_10yr_mean_vs_1880_1900_c.toFixed(2)} °C in ${last.year}.`)
 ```
 
 ${note({unit: "°C, annual mean (dots) and 10-year mean (line)", source: "NASA's Goddard Institute for Space Studies (GISTEMP v4)", year: last.year,
@@ -248,10 +250,11 @@ const lastR = roni.at(-1);
 ```
 
 ```js
-resize((width) => Plot.plot({width, title: "Relative Oceanic Niño Index (RONI), 3-month seasons", height: 220, x: {label: null, tickFormat: "d"}, y: {label: "°C", grid: true},
+resize((width) => describe(Plot.plot({width, title: "Relative Oceanic Niño Index (RONI), 3-month seasons", height: 220, x: {label: null, tickFormat: "d"}, y: {label: "°C", grid: true},
   color: {domain: ["El Niño", "Neutral", "La Niña"], range: ["#d95f02", "#bdbdbd", "#1f77b4"], legend: true},
   marks: [Plot.ruleY([0]), Plot.ruleY([0.5, -0.5], {strokeDasharray: "3,3", stroke: "#999"}),
-          Plot.rectY(roni, {x1: (d) => d.t - 1 / 24, x2: (d) => d.t + 1 / 24, y: "roni_c", fill: "enso_phase", channels: {Season: (d) => `${d.season} ${d.year}`, Phase: "enso_phase"}, fillOpacity: (d) => (d.provisional ? 0.4 : 1), tip: {format: {x: false, fill: false}}})]}))
+          Plot.rectY(roni, {x1: (d) => d.t - 1 / 24, x2: (d) => d.t + 1 / 24, y: "roni_c", fill: "enso_phase", channels: {Season: (d) => `${d.season} ${d.year}`, Phase: "enso_phase"}, fillOpacity: (d) => (d.provisional ? 0.4 : 1), tip: {format: {x: false, fill: false}}})]}),
+  `°C, one bar for each 3-month season from ${roni[0].season} ${roni[0].year} to ${lastR.season} ${lastR.year}. ${trendText(roni.map((d) => ({...d, when: `${d.season} ${d.year}`})), "when", "roni_c", (v) => `${v.toFixed(2)} °C`)} The latest season is in the ${lastR.enso_phase} phase.`))
 ```
 
 ${note({unit: "°C (relative index)", source: "NOAA Climate Prediction Center, Relative Oceanic Niño Index (RONI), public domain", year: `${lastR.season} ${lastR.year} (latest 2 seasons provisional, shown paler)`,

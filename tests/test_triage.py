@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 import pytest
 import run_step
@@ -33,6 +34,18 @@ def test_classify(step, code, output, rows, expected):
     cause, severity = triage.classify(step, code, output, rows)
     assert cause == expected
     assert severity == ("info" if expected in ("ok", "skipped_unchanged") else "blocking")
+
+
+SINGULAR = Path(__file__).resolve().parents[1] / "dbt" / "tests" / "singular"
+
+
+@pytest.mark.parametrize("path", sorted(SINGULAR.glob("*.sql")), ids=lambda p: p.stem)
+def test_claim_guards_and_only_they_are_finding_broken(path):
+    failed = {"unique_id": f"test.energy_analytics.{path.stem}", "resource_type": "test",
+              "status": "fail", "failures": 1, "message": ""}
+    cause, _ = triage.classify("build_marts", 1, "", [failed])
+    is_guard = "claim_guard" in path.read_text()
+    assert cause == ("finding_broken" if is_guard else "data_quality")
 
 
 def test_failed_checks_names_the_test():

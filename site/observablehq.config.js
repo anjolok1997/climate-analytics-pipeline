@@ -26,6 +26,7 @@ export default {
   ],
   interpreters: {".py": [process.env.SITE_PYTHON || "python3"]},
   style: "style.css",
+  head: `<script type="module" src="./a11y.js"></script>`,
   footer: `Decoupling Watch · real public data only; yearly figures, not a live feed ·
     Data: <a href="https://ourworldindata.org">Our World in Data</a> (CC BY 4.0), Global Carbon Project via OWID,
     <a href="https://data.worldbank.org">World Bank WDI</a> (CC BY 4.0, World Bank dataset terms),

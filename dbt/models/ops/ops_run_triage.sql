@@ -1,5 +1,6 @@
--- Run triage: every failed or skipped step with its cause (rule-based, ingest/triage.py),
--- severity, a plain-language explanation and the next step. Feeds the Data health page.
+-- Run triage: every recorded step with its cause (rule-based, ingest/triage.py),
+-- severity, a short plain-language label, an explanation and the next step.
+-- The Data health page shows only step, status and cause_label of the latest Airflow run.
 select
     s.run_id,
     s.dag_id,
@@ -12,6 +13,18 @@ select
     s.cause,
     s.severity,
     case s.cause
+        when 'ok'                    then 'Worked'
+        when 'skipped_unchanged'     then 'No new data'
+        when 'source_changed_format' then 'Source changed its format'
+        when 'source_unavailable'    then 'Source could not be downloaded'
+        when 'stale_data'            then 'Source data is out of date'
+        when 'finding_broken'        then 'A published finding no longer holds'
+        when 'data_quality'          then 'New data failed a data check'
+        when 'our_setup'             then 'Problem in our own setup'
+        else 'Unrecognised problem'
+    end                                                                   as cause_label,
+    case s.cause
+        when 'ok'                    then 'The step finished normally.'
         when 'skipped_unchanged'     then 'The source file is the same as the last one that passed, so nothing was loaded.'
         when 'source_changed_format' then 'The source renamed or dropped columns the pipeline needs.'
         when 'source_unavailable'    then 'The download failed after all retries.'
@@ -22,6 +35,7 @@ select
         else 'Failed for a reason the rules do not recognise.'
     end                                                                   as what_happened,
     case s.cause
+        when 'ok'                    then 'Nothing to do.'
         when 'skipped_unchanged'     then 'Nothing to do.'
         when 'source_changed_format' then 'Map the new column names in the source module, then re-run.'
         when 'source_unavailable'    then 'Wait for the next run; check the source if it keeps failing.'
@@ -34,4 +48,3 @@ select
     s.failed_checks,
     s.error_excerpt
 from {{ source('raw', 'ops_run_steps') }} s
-where s.status <> 'success'

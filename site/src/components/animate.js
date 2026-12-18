@@ -2,6 +2,7 @@ import * as Plot from "npm:@observablehq/plot";
 import {html} from "npm:htl";
 import {note, COLORS, CO2_PROD, CO2_WORLD_SUM, PRELIM} from "./common.js";
 import {chips} from "./ui.js";
+import {describe, trendText} from "./describe.js";
 
 // "Watch it change": one bar per year since 1950, revealed in order. Axes stay fixed and bars
 // start at 0. Plays once, can be paused or dragged, and stays still if the reader asks for less motion.
@@ -42,7 +43,7 @@ export function timeline(warming, meta, invalidation) {
     const plot = Plot.plot({width, height: width < 500 ? 200 : 240, ariaLabel: `${view.tab}, one bar for each year from 1950`,
       x: {label: null, tickFormat: "d"}, y: {label: view.y, grid: true},
       marks: [Plot.rectY(view.rows, {x1: (d) => d.year - 0.42, x2: (d) => d.year + 0.42, y: view.key, fill: view.color}), Plot.ruleY([0])]});
-    chart.replaceChildren(plot);
+    chart.replaceChildren(describe(plot, `${view.y}, one bar for each year from ${view.rows[0].year} to ${view.rows.at(-1).year}. ${trendText(view.rows, "year", view.key, view.say)}`, {label: view.tab}));
     bars = [...plot.querySelectorAll("g[aria-label=rect] rect")];
     show();
   }

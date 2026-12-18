@@ -56,7 +56,7 @@ def classify(step: str, exit_code: int, output: str, dbt_rows: list[dict]) -> tu
         failed = [r for r in dbt_rows if str(r.get("status", "")).lower() in _FAILED]
         if any(r["resource_type"] == "source_freshness" for r in failed):
             cause = "stale_data"
-        elif any(r["resource_type"] == "test" and "assert_finding_" in r["unique_id"] for r in failed):
+        elif any(r["resource_type"] == "test" and ".assert_finding" in r["unique_id"] for r in failed):
             cause = "finding_broken"
         elif any(r["resource_type"] == "test" for r in failed):
             cause = "data_quality"

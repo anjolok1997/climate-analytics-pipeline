@@ -26,3 +26,12 @@ display(Inputs.table(health.sources.map((d) => ({...d, used: used[d.source], sou
 <p class="foot">This page was built on ${meta.built}. It is not a live feed. The latest year's CO₂ figures are preliminary and may be revised. Some facts on the <a href="./climate-context">Climate context</a> page are checked by hand and don't update automatically.</p>
 
 ${health.checks_passed ? html`<p><span class="ok">This version passed its data checks.</span></p>` : ""}
+
+## Last pipeline run: what happened at each step
+
+```js
+display(health.last_run_steps.length
+  ? Inputs.table(health.last_run_steps, {select: false, columns: ["pipeline", "step", "result", "cause_label"],
+      header: {pipeline: "Pipeline", step: "Step", result: "Result", cause_label: "Why"}, sort: null, rows: 40, layout: "auto"})
+  : html`<p>Run history is recorded only on local Airflow runs. This version of the site was built without one, so there is no run to show.</p>`);
+```

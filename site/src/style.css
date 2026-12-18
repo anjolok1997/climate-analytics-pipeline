@@ -160,3 +160,15 @@ ul.steps, ul.links { margin: 0.6rem 0; padding-left: 1.2rem; max-width: 44rem; }
 ul.steps li, ul.links li { margin: 0.25rem 0; line-height: 1.5; }
 .answer p { margin: 0.35rem 0; }
 .answer ul.links { margin-bottom: 0; }
+
+/* ---------- accessibility ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+a.skip-link { position: absolute; z-index: 1000; left: 0.5rem; top: -4rem; padding: 0.6rem 1rem; border-radius: 6px; background: var(--dw-brand); color: #fff; font-weight: 600; text-decoration: none; }
+a.skip-link:focus { top: 0.5rem; }
+#observablehq-main:focus { outline: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, th:focus-visible, label:focus-visible,
+#observablehq-sidebar-toggle:focus-visible + #observablehq-sidebar-backdrop { outline: 2px solid var(--theme-foreground-focus); outline-offset: 2px; }
+#observablehq-footer { color: var(--theme-foreground-muted); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
