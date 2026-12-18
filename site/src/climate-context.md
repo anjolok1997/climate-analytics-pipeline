@@ -57,7 +57,7 @@ ${note({unit: "°C, annual mean (dots) and 10-year mean (line)", source: "NASA's
 
 They differ because they answer different questions (a long-term estimate or one single year) and use different datasets and starting years. About 0.1 °C between datasets is normal.
 
-**Temperature baseline:** unless stated otherwise, every warming figure in this box is **above 1850–1900**, the IPCC's "pre-industrial" reference. The NASA chart above uses 1880–1900.
+**Temperature baseline:** unless stated otherwise, every warming figure in the hand-checked facts below is **above 1850–1900**, the IPCC's "pre-industrial" reference. The NASA chart above uses 1880–1900.
 
 <details class="more"><summary>How warm are we now?</summary>
 
@@ -124,7 +124,7 @@ Ranges below are the IPCC's "likely" or "very likely" ranges, not hard limits.
 | 2 °C | 13.9 times | +2.7 °C |
 | 4 °C | 39.2 times | +5.3 °C |
 
-  - Human-caused warming is already **about 1.37 °C** (section 1), so the frequency today lies between the 1 °C and 1.5 °C rows, above 4.8 times.
+  - Human-caused warming is already **about 1.37 °C** (see "Three numbers for the same warming" above), so the frequency today lies between the 1 °C and 1.5 °C rows, above 4.8 times.
 - **Sea level by 2100**, compared with 1995–2014 (IPCC AR6, 2021) [9]:
   - 0.28–0.55 m in the very low scenario (SSP1-1.9)
   - 0.44–0.76 m in the intermediate scenario (SSP2-4.5), roughly the current-policies path
@@ -185,7 +185,7 @@ Ranges below are the IPCC's "likely" or "very likely" ranges, not hard limits.
 - Projections (2026 CO₂, warming by 2100) are model estimates, not observations.
 - Carbon-budget figures change between editions and between research groups.
 - Rapid attribution studies are preliminary.
-- Section 5 covers Europe only.
+- "What did Europe see in summer 2026?" covers Europe only.
 - Older IPCC figures (2018–2023) predate the latest data.
 
 </details>
@@ -258,7 +258,7 @@ resize((width) => describe(Plot.plot({width, title: "Relative Oceanic Niño Inde
 ```
 
 ${note({unit: "°C (relative index)", source: "NOAA Climate Prediction Center, Relative Oceanic Niño Index (RONI), public domain", year: `${lastR.season} ${lastR.year} (latest 2 seasons provisional, shown paler)`,
-  basis: "RONI is NOAA's official ENSO index. It is a different measure from the monthly Niño-3.4 value in the hand-checked box, so the two numbers are not comparable."})}
+  basis: "RONI is NOAA's official ENSO index. It is a different measure from the monthly Niño-3.4 value under \"What is El Niño doing this year?\", so the two numbers are not comparable."})}
 
 ```js
 const T = new Map(warming.temperature.map((d) => [d.year, d.anomaly_vs_1880_1900_c]));
