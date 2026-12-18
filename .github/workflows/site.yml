@@ -22,9 +22,11 @@ on:
 permissions:
   contents: read
 
+# Pull requests only build, so each PR gets its own group; only main, weekly and manual
+# runs share "pages". GitHub keeps one pending run per group and cancels the rest.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('site-pr-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
