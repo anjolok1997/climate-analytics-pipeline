@@ -45,7 +45,7 @@ ${note({unit: "°C, annual mean (dots) and 10-year mean (line)", source: "NASA's
 
 <div class="handchecked">
 
-**Checked by hand on 30 Nov 2026; many figures re-checked on 12 Dec. IPCC and Vogel & Hickel figures were not re-opened.** Every number shows its source and "as of" date; these are not refreshed automatically.
+**Checked by hand on 30 Nov 2026; many figures re-checked on 12 Dec; IPCC, Vogel & Hickel and carbon-budget figures re-checked on 18 Dec. The IPCC coral-reef figure was not re-checked.** Every number shows its source and "as of" date; these are not refreshed automatically.
 
 **Three numbers for the same warming**
 
@@ -99,7 +99,7 @@ They differ because they answer different questions (a long-term estimate or one
 
 - **What 1.5 °C would have needed (IPCC, 2023):** 1.5 °C pathways with no or limited overshoot cut CO₂ by **48%** (range 36–69%) and all greenhouse gases by **43%** by 2030, compared with 2019. [7]
   - This uses a different base year from UNEP (2019, not 2025), so the two aren't directly comparable.
-- **Remaining carbon budget for keeping warming to 1.5 °C: 150 Gt CO₂**, less than four years at the current rate. GCB 2026, Nov 2026. [5]
+- **Remaining carbon budget for keeping warming to 1.5 °C: 150 Gt CO₂** from the start of 2027, for a 50% chance, less than four years at the current rate. GCB 2026 (preprint, not yet peer-reviewed), Nov 2026. [5]
   - Budget estimates change between editions and between research groups.
 - The "lowest possible" path from here would still overshoot: warming peaks at **1.7–1.8 °C** around mid-century and returns to or below 1.5 °C by 2100 (about a 50% chance).
   - It needs greenhouse gas emissions **18% lower by 2030, 45% by 2035 and 69% by 2040**, compared with 2025. [6]
@@ -115,7 +115,7 @@ They differ because they answer different questions (a long-term estimate or one
 Ranges below are the IPCC's "likely" or "very likely" ranges, not hard limits.
 
 - **Where 2.8 °C fits in:** current policies (about 2.8 °C) sit close to the IPCC's **intermediate scenario (SSP2-4.5)**. That scenario warms the world **2.1–3.5 °C** by 2081–2100 (very likely range). [8] The scenarios aren't an exact match for UNEP's estimate; this only places it.
-- **Extreme heat** (IPCC AR6, 2021) [8]. How often does a heat extreme that happened once in 50 years before industrialisation happen now, and how much hotter is it than that same event was?
+- **Extreme heat** (IPCC AR6, 2021) [8]. How often does a heat extreme over land that happened once in 50 years before industrialisation happen now, and how much hotter is it than that same event was?
 
 | Global warming level | How often | How much hotter |
 |---|---|---|
@@ -149,7 +149,7 @@ Ranges below are the IPCC's "likely" or "very likely" ranges, not hard limits.
   - in 1976, temperatures like these would have been "virtually impossible" in June;
   - days would have been about 3.5 °C cooler then, and about 2 °C cooler in 2003;
   - the hottest days in the region are warming at about three times the global rate.
-- **Caveat:** this section covers Europe only. Other regions had their own extremes, which aren't covered here.
+- **Caveat:** these figures cover Europe only. Other regions had their own extremes, which aren't covered here.
 
 </details>
 
@@ -157,12 +157,12 @@ Ranges below are the IPCC's "likely" or "very likely" ranges, not hard limits.
 
 **Yes: some countries have cut emissions for years, clean energy is much cheaper, and renewables passed coal in 2025. But not fast enough.**
 
-- **Countries cutting emissions:** at least 18 countries have cut emissions for more than 10 years, both what they produce at home and what they consume (IPCC, 2022, data to about 2018). [15]
+- **Countries cutting emissions:** at least 18 countries have cut emissions for more than 10 years, both what they produce at home and what they consume (IPCC, 2022). [15]
   - The dashboard's own count, on the Decoupling page, uses a different period and method, so it may differ.
 - **Cheaper clean energy:** solar costs fell **85%**, wind **55%** and lithium-ion batteries **85%** from 2010 to 2019 (IPCC, 2022). [16]
 - **Renewables passed coal:** in 2025 renewables (including hydro and bioenergy) produced **33.8%** of the world's electricity and coal **33.0%**. Wind and solar met **99%** of the growth in electricity demand (Ember, Apr 2026). [17]
   - Ember's "renewables" include hydro and bioenergy; the Power page's low-carbon share adds nuclear.
-- **But not fast enough:** one study found that 11 high-income countries cut emissions while growing in 2013–2019. At those rates, a 95% cut would take **more than 220 years**. [18]
+- **But not fast enough:** one study found that 11 high-income countries cut their consumption-based CO₂ emissions while growing in 2013–2019. At those rates, a 95% cut would take **more than 220 years** on average. [18]
   - The study measures progress against a "fair share" of the remaining carbon budget, which is one framing among several.
 - **Bottom line:** the danger is real, and part of it is already here. How bad it gets depends on how fast emissions fall. Every tenth of a degree avoided matters.
 
