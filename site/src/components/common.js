@@ -10,9 +10,9 @@ export const CLASS_NAMES = [
   "Emissions flat or rising, economy flat or shrinking",
   "n/a"
 ];
-export const CLASS_COLORS = ["#00604f", "#56b4e9", "#e69f00", "#a63a00", "#4b2e83", "#d6609d", "#bdbdbd"];
+export const CLASS_COLORS = ["#00604f", "#56b4e9", "#e69f00", "#a63a00", "#4b2e83", "#d6609d", "#6b7280"];
 export const classColor = {domain: CLASS_NAMES, range: CLASS_COLORS, legend: true};
-export const COLORS = {clean: "#00604f", emissions: "#a63a00", temperature: "#b45309", neutral: "#6b7280", gap: "#bdbdbd"};
+export const COLORS = {clean: "#00604f", emissions: "#a63a00", temperature: "#b45309", neutral: "#6b7280", gap: "#6b7280"};
 
 export const CO2_PROD = "CO₂ released in each country: fossil CO₂ (fossil fuels + cement), territorial, excluding land use. CO₂ only, not all greenhouse gases";
 export const CO2_CONS = "CO₂ from what each country uses, including imports: fossil CO₂ adjusted for trade (consumption-based), excluding land use. CO₂ only";

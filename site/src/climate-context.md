@@ -34,7 +34,7 @@ const nasaRank = ["", "", "2nd", "3rd"][F8.value_3] ?? `${F8.value_3}th`;
 ```js
 describe(Plot.plot({title: "Global mean surface temperature, 1880 to " + last.year, height: 300, x: {tickFormat: "d", label: null},
   y: {label: "°C above the 1880–1900 average", grid: true},
-  marks: [Plot.ruleY([0]), Plot.dot(temp, {x: "year", y: "anomaly_vs_1880_1900_c", r: 2, fill: COLORS.temperature, fillOpacity: 0.5, channels: {Year: (d) => String(d.year)}, tip: {format: {x: false}}}),
+  marks: [Plot.ruleY([0]), Plot.dot(temp, {x: "year", y: "anomaly_vs_1880_1900_c", r: 2, fill: COLORS.temperature, fillOpacity: 0.85, channels: {Year: (d) => String(d.year)}, tip: {format: {x: false}}}),
           Plot.lineY(temp, {x: "year", y: "anomaly_10yr_mean_vs_1880_1900_c", stroke: COLORS.temperature, strokeWidth: 2})]}),
   `°C above the 1880–1900 average, one dot for each year and a line for the 10-year mean. Yearly values: ${trendText(temp, "year", "anomaly_vs_1880_1900_c", (v) => `${v.toFixed(2)} °C`)} The 10-year mean was ${last.anomaly_10yr_mean_vs_1880_1900_c.toFixed(2)} °C in ${last.year}.`)
 ```
@@ -223,15 +223,16 @@ const yearList = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + 
 <div class="answer">In ${yearList(steps.map((s) => s.year))}, the world set a new heat record in a year that began with an El Niño winter. El Niño fades within a year or two, but the warming underneath does not: the 10-year average has since reached ${caughtN} of those ${steps.length} records. How quickly today's records become normal depends on how fast emissions fall, which is what the rest of this site tracks.</div>
 
 ```js
-resize((width) => Plot.plot({width, title: "Each El Niño record, and when the 10-year average caught up", height: 340, x: {tickFormat: "d", label: null, domain: [1975, last.year + 1]},
+resize((width) => describe(Plot.plot({width, title: "Each El Niño record, and when the 10-year average caught up", height: 340, x: {tickFormat: "d", label: null, domain: [1975, last.year + 1]},
   y: {label: "°C above the 1880–1900 average", grid: true},
   marks: [Plot.ruleY([0]),
-          Plot.dot(temp.filter((d) => d.year >= 1975), {x: "year", y: "anomaly_vs_1880_1900_c", r: 2.5, fill: "#9ca3af", fillOpacity: 0.7, channels: {Year: (d) => String(d.year)}, tip: {format: {x: false}}}),
+          Plot.dot(temp.filter((d) => d.year >= 1975), {x: "year", y: "anomaly_vs_1880_1900_c", r: 2.5, fill: "#6b7280", fillOpacity: 0.85, channels: {Year: (d) => String(d.year)}, tip: {format: {x: false}}}),
           Plot.lineY(temp.filter((d) => d.year >= 1975), {x: "year", y: "anomaly_10yr_mean_vs_1880_1900_c", stroke: COLORS.temperature, strokeWidth: 2}),
           Plot.link(steps, {x1: "year", x2: "end", y1: "temp", y2: "temp", stroke: "#d95f02", strokeDasharray: "5,4", strokeWidth: 1.5}),
           Plot.dot(steps.filter((s) => s.caught), {x: "caught", y: "temp", r: 5, fill: "white", stroke: COLORS.temperature, strokeWidth: 2}),
           Plot.dot(steps, {x: "year", y: "temp", r: 6, fill: "#d95f02", stroke: "white", channels: {Year: (d) => String(d.year)}, tip: {format: {x: false}}}),
-          Plot.text(steps, {x: "year", y: "temp", text: (d) => String(d.year), dy: -12, fontSize: 12, fill: "#111", stroke: "white", strokeWidth: 3, paintOrder: "stroke"})]}))
+          Plot.text(steps, {x: "year", y: "temp", text: (d) => String(d.year), dy: -12, fontSize: 12, fill: "#111", stroke: "white", strokeWidth: 3, paintOrder: "stroke"})]}),
+  `°C above the 1880–1900 average, one grey dot for each year from 1975 to ${last.year} and a line for the 10-year mean. Orange dots mark the ${steps.length} record years that began with an El Niño winter: ${steps.map((s) => `${s.year} (${s.temp.toFixed(2)} °C)`).join(", ")}. The 10-year mean has reached ${caughtN} of them.`))
 ```
 
 <ul class="steps">${steps.map((s) => html`<li><b>${s.year}:</b> ${s.temp.toFixed(2)} °C, a new record (winter El Niño reading ${sg2(s.winter)} °C). ${s.caught ? `The 10-year average reached that level in ${s.caught}.` : `The 10-year average is ${last.anomaly_10yr_mean_vs_1880_1900_c.toFixed(2)} °C in ${last.year} and has not reached it yet.`}</li>`)}</ul>
@@ -251,9 +252,9 @@ const lastR = roni.at(-1);
 
 ```js
 resize((width) => describe(Plot.plot({width, title: "Relative Oceanic Niño Index (RONI), 3-month seasons", height: 220, x: {label: null, tickFormat: "d"}, y: {label: "°C", grid: true},
-  color: {domain: ["El Niño", "Neutral", "La Niña"], range: ["#d95f02", "#bdbdbd", "#1f77b4"], legend: true},
-  marks: [Plot.ruleY([0]), Plot.ruleY([0.5, -0.5], {strokeDasharray: "3,3", stroke: "#999"}),
-          Plot.rectY(roni, {x1: (d) => d.t - 1 / 24, x2: (d) => d.t + 1 / 24, y: "roni_c", fill: "enso_phase", channels: {Season: (d) => `${d.season} ${d.year}`, Phase: "enso_phase"}, fillOpacity: (d) => (d.provisional ? 0.4 : 1), tip: {format: {x: false, fill: false}}})]}),
+  color: {domain: ["El Niño", "Neutral", "La Niña"], range: ["#d95f02", "#6b7280", "#1f77b4"], legend: true},
+  marks: [Plot.ruleY([0]), Plot.ruleY([0.5, -0.5], {strokeDasharray: "3,3", stroke: "#6b7280"}),
+          Plot.rectY(roni, {x1: (d) => d.t - 1 / 24, x2: (d) => d.t + 1 / 24, y: "roni_c", fill: "enso_phase", channels: {Season: (d) => `${d.season} ${d.year}`, Phase: "enso_phase"}, fillOpacity: (d) => (d.provisional ? 0.4 : 1), stroke: (d) => (d.provisional ? d.enso_phase : null), strokeWidth: 1.5, tip: {format: {x: false, fill: false}}})]}),
   `°C, one bar for each 3-month season from ${roni[0].season} ${roni[0].year} to ${lastR.season} ${lastR.year}. ${trendText(roni.map((d) => ({...d, when: `${d.season} ${d.year}`})), "when", "roni_c", (v) => `${v.toFixed(2)} °C`)} The latest season is in the ${lastR.enso_phase} phase.`))
 ```
 
@@ -282,14 +283,15 @@ const pick = view(Inputs.select([null, ...pts.map((d) => d.year).reverse()], {la
 ```
 
 ```js
-resize((width) => Plot.plot({width, title: `Each dot is one year, ${pts[0].year} to ${pts.at(-1).year}`, height: 340, marginLeft: 50,
+resize((width) => describe(Plot.plot({width, title: `Each dot is one year, ${pts[0].year} to ${pts.at(-1).year}`, height: 340, marginLeft: 50,
   x: {label: "El Niño reading, Dec–Feb winter (°C) →", grid: true},
   y: {label: "↑ °C vs warming trend", grid: true},
   color: {domain: ["El Niño", "Neutral", "La Niña"], range: ["#d95f02", "#6b7280", "#1f77b4"], legend: true},
-  marks: [Plot.ruleY([0]), Plot.ruleX([-0.5, 0.5], {strokeDasharray: "3,3", stroke: "#999"}),
+  marks: [Plot.ruleY([0]), Plot.ruleX([-0.5, 0.5], {strokeDasharray: "3,3", stroke: "#6b7280"}),
           Plot.dot(pts, {x: "roni", y: "diff", fill: "phase", r: (d) => (d.year === pick ? 8 : 4.5), fillOpacity: (d) => (pick == null || d.year === pick ? 0.9 : 0.35),
             channels: {Year: (d) => String(d.year), Phase: "phase"}, tip: {format: {x: (v) => sg(v) + " °C", y: (v) => sg(v) + " °C", fill: false}}}),
-          Plot.text(pts.filter((d) => [1998, 2016, 2023, 2024].includes(d.year) || d.year === pick), {x: "roni", y: "diff", text: (d) => String(d.year), dy: -10, fontSize: 12, fill: "#111", stroke: "white", strokeWidth: 3, paintOrder: "stroke"})]}))
+          Plot.text(pts.filter((d) => [1998, 2016, 2023, 2024].includes(d.year) || d.year === pick), {x: "roni", y: "diff", text: (d) => String(d.year), dy: -10, fontSize: 12, fill: "#111", stroke: "white", strokeWidth: 3, paintOrder: "stroke"})]}),
+  `Scatter chart, one dot for each of ${pts.length} years, ${pts[0].year} to ${pts.at(-1).year}. Across: the winter El Niño reading, °C. Up: °C above or below the warming trend. ${by("El Niño").length} El Niño, ${by("Neutral").length} neutral and ${by("La Niña").length} La Niña winters.${pick == null ? "" : ` Highlighted: ${pick}.`}`))
 ```
 
 ```js
@@ -297,14 +299,15 @@ const phases = ["El Niño", "Neutral", "La Niña"].map((p) => ({p, label: `${p} 
 ```
 
 ```js
-resize((width) => Plot.plot({width, title: "Average, by the winter's El Niño phase", height: 170, marginLeft: width < 500 ? 105 : 150, marginRight: 10,
+resize((width) => describe(Plot.plot({width, title: "Average, by the winter's El Niño phase", height: 170, marginLeft: width < 500 ? 105 : 150, marginRight: 10,
   x: {label: "°C vs warming trend, average →", grid: true, domain: [-0.12, 0.12], ticks: width < 500 ? 5 : 8},
   y: {label: null, domain: phases.map((d) => d.label)},
   color: {domain: ["El Niño", "Neutral", "La Niña"], range: ["#d95f02", "#6b7280", "#1f77b4"]},
   marks: [Plot.ruleX([0]),
           Plot.barX(phases, {y: "label", x: "v", fill: "p"}),
           Plot.text(phases.filter((d) => d.v >= 0), {y: "label", x: "v", text: (d) => sg(d.v), textAnchor: "start", dx: 6, fontSize: 13}),
-          Plot.text(phases.filter((d) => d.v < 0), {y: "label", x: "v", text: (d) => sg(d.v), textAnchor: "end", dx: -6, fontSize: 13})]}))
+          Plot.text(phases.filter((d) => d.v < 0), {y: "label", x: "v", text: (d) => sg(d.v), textAnchor: "end", dx: -6, fontSize: 13})]}),
+  `Three bars, average °C above or below the warming trend, by the winter's El Niño phase (number of years in brackets): ${phases.map((d) => `${d.label} ${sg(d.v)} °C`).join("; ")}.`))
 ```
 
 <p class="foot">Reading the dots: a dot above the zero line is a year warmer than the straight-line trend, below is cooler. Dots right of +0.5 are El Niño winters and left of −0.5 are La Niña winters. The bars show the average for each group, and the number in brackets is how many years are in it.</p>
