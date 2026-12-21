@@ -59,7 +59,7 @@ display(resize((width) => { const plot = Plot.plot({
     ...[["top-left", "Cleaner per kWh, total up"], ["bottom-left", "Cleaner per kWh, total down"], ["top-right", "Dirtier per kWh, total up"], ["bottom-right", "Dirtier per kWh, total down"]].map(([frameAnchor, label]) =>
       Plot.text([label], {frameAnchor, dx: frameAnchor.endsWith("left") ? 6 : -6, dy: frameAnchor.startsWith("top") ? 6 : -6, lineWidth: width < 500 ? 7 : 20, fontWeight: 700, fill: "currentColor", stroke: "white", strokeWidth: 3, paintOrder: "stroke"})),
     Plot.dot(ranked, {x: "intensity_trend_pct_yr", y: "emissions_trend_pct_yr", r: "latest_generation_twh",
-      fill: (d) => (d.cleaner_but_rising ? COLORS.emissions : COLORS.neutral), fillOpacity: marked.length ? 0.25 : 0.7, stroke: "white", tip: {format: {r: false, fill: false}},
+      fill: (d) => (d.cleaner_but_rising ? COLORS.emissions : COLORS.neutral), fillOpacity: marked.length ? 0.25 : 0.85, stroke: "white", tip: {format: {r: false, fill: false}},
       channels: {Country: "country", "TWh (latest year)": "latest_generation_twh", "Both trends clear": (d) => (d.both_trends_clear ? "yes" : "no")}}),
     Plot.dot(marked, {x: "intensity_trend_pct_yr", y: "emissions_trend_pct_yr", r: 8, stroke: "#000", strokeWidth: 2.5})
   ]

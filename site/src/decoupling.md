@@ -85,8 +85,8 @@ display(resize((width) => {
       ...(showRange ? [Plot.ruleX(visible.filter((d) => d.co2_trend_ci_low != null && d.co2_trend_ci_high != null), {x: "gdp_trend_pct_yr", y1: "co2_trend_ci_low", y2: "co2_trend_ci_high",
         stroke: (d) => (d.co2_trend_ci_low <= 0 && d.co2_trend_ci_high >= 0 ? "#b42318" : "#6b7280"), strokeWidth: (d) => (d.co2_trend_ci_low <= 0 && d.co2_trend_ci_high >= 0 ? 1.6 : 1), strokeOpacity: marked.length ? 0.2 : 0.7})] : []),
       Plot.rect([{x1: -6, x2: 9, y1: -0.5, y2: 0.5}], {x1: "x1", x2: "x2", y1: "y1", y2: "y2", fill: "#000", fillOpacity: 0.05}),
-      Plot.ruleX([0.5], {stroke: "#999"}), Plot.line([[0.5, 0.5], [9, 9]], {stroke: "#999", strokeDasharray: "4,3"}),
-      Plot.dot(visible, {x: "gdp_trend_pct_yr", y: "co2_trend_pct_yr", r: "co2_end_year_mt", fill: "class_name", fillOpacity: marked.length ? 0.25 : 0.75, stroke: "white",
+      Plot.ruleX([0.5], {stroke: "#6b7280"}), Plot.line([[0.5, 0.5], [9, 9]], {stroke: "#6b7280", strokeDasharray: "4,3"}),
+      Plot.dot(visible, {x: "gdp_trend_pct_yr", y: "co2_trend_pct_yr", r: "co2_end_year_mt", fill: "class_name", fillOpacity: marked.length ? 0.25 : 0.75, stroke: "#374151", strokeOpacity: marked.length ? 0.25 : 0.7,
         tip: {format: {fill: false, r: false}}, channels: {Country: "country", Group: (d) => plainGroup(d.class_name), "CO₂, Mt": "co2_end_year_mt", Robust: (d) => (d.robust ? "yes" : "no"),
           ...(moves ? {"With imports counted": (d) => (moves.leaveSet.has(d.iso_code) ? "drops off the list" : moves.joinSet.has(d.iso_code) ? "joins the list" : "no change in list")} : {})}}),
       ...(moves ? [
